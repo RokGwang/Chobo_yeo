@@ -168,9 +168,9 @@ class _AiRoutePageState extends State<AiRoutePage> {
   Future<void> _fetchAiRouteData() async {
     if (_currentPosition == null) return;
 
-    // TODO: 로컬에서 테스트 시에는 'http://127.0.0.1:8000/api/analyze-route' 사용
+    // 34.22.87.81:8000
     // 실제 디바이스나 클라우드 VM 배포 시 인스턴스 외부 IP로 교체하세요.
-    const String aiServerUrl = 'http://34.22.87.81:8000/api/analyze-zone';
+    final String aiServerUrl = dotenv.env['URL'] ?? 'http://127.0.0.1:8000/api/analyze-zone';
 
     try {
       final response = await http.post(

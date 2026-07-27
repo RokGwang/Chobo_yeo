@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AiZoneRoutePage extends StatefulWidget {
   final String zoneName;
@@ -60,7 +61,7 @@ class _AiZoneRoutePageState extends State<AiZoneRoutePage> {
       _routeCoords.clear();
     });
 
-    const String aiServerUrl = 'http://127.0.0.1:8000/api/analyze-zone';
+    final String aiServerUrl = dotenv.env['URL'] ?? 'http://127.0.0.1:8000/api/analyze-zone';
     debugPrint('🚀 AI 고도화 하이브리드 엔진 연산 요청: $zoneName 출발');
 
     try {

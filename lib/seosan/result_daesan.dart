@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:intl/intl.dart';
 import 'test8.dart';
 import '../fullscreen.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ResultDaesanPage extends StatefulWidget {
   final String region;
@@ -43,10 +44,11 @@ class _ResultDaesanPageState extends State<ResultDaesanPage> {
   }
 
   Future<void> fetchAllData() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     // 공통 score.php 호출로 변경 (seosan 경로)
-    final Uri scoreUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/score.php?region=${widget.region}&php_prefix=${widget.phpPrefix}');
-    final Uri staticUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/seosan_static_data.php');
-    final Uri weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/seosan_weather.php');
+    final Uri scoreUrl = Uri.parse('${baseUrl}score.php?region=${widget.region}&php_prefix=${widget.phpPrefix}');
+    final Uri staticUrl = Uri.parse('${baseUrl}seosan_static_data.php');
+    final Uri weatherUrl = Uri.parse('${baseUrl}seosan_weather.php');
 
     try {
       final results = await Future.wait([

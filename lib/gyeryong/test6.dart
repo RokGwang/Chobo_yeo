@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class Test6Page extends StatefulWidget {
   final String name;
@@ -155,8 +156,9 @@ class _Test6PageState extends State<Test6Page> {
   }
 
   Future<void> _fetchSilverZones() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     try {
-      final response = await http.get(Uri.parse('http://34.22.87.81/choboyeo/cheonan/test_silver_location.php'));
+      final response = await http.get(Uri.parse('${baseUrl}test_silver_location.php'));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success'] == true) {

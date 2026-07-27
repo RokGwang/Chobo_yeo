@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
 import 'result_baebang.dart';
 import 'result_dunpo.dart';
 import 'result_onyang.dart';
 import 'result_sinchang.dart';
 import 'result_tangjung.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DongAsanPage extends StatefulWidget {
   const DongAsanPage({super.key});
@@ -65,8 +65,9 @@ class _DongAsanPageState extends State<DongAsanPage> {
   }
 
   Future<void> fetchAllData() async {
-    final Uri staticUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/asan_static_data.php');
-    final Uri weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/asan_weather.php');
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
+    final Uri staticUrl = Uri.parse('${baseUrl}asan_static_data.php');
+    final Uri weatherUrl = Uri.parse('${baseUrl}asan_weather.php');
 
     try {
       final responses = await Future.wait([

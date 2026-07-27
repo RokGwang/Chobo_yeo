@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AiRoutePage extends StatefulWidget {
   final String name;
@@ -131,8 +132,9 @@ class _AiRoutePageState extends State<AiRoutePage> {
 
   // 기존 정적 인프라 통신 파이프라인 유지
   Future<void> _fetchChildZones() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     try {
-      final response = await http.get(Uri.parse('http://34.22.87.81/choboyeo/PHP/test_child_location.php'));
+      final response = await http.get(Uri.parse('${baseUrl}test_child_location.php'));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success'] == true) _childZones = List<Map<String, dynamic>>.from(data['child']);
@@ -141,8 +143,9 @@ class _AiRoutePageState extends State<AiRoutePage> {
   }
 
   Future<void> _fetchSilverZones() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     try {
-      final response = await http.get(Uri.parse('http://34.22.87.81/choboyeo/PHP/test_silver_location.php'));
+      final response = await http.get(Uri.parse('${baseUrl}test_silver_location.php'));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success'] == true) _silverZones = List<Map<String, dynamic>>.from(data['silver']);
@@ -151,8 +154,9 @@ class _AiRoutePageState extends State<AiRoutePage> {
   }
 
   Future<void> _fetchGyoZones() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     try {
-      final response = await http.get(Uri.parse('http://34.22.87.81/choboyeo/PHP/test_gyo_location.php'));
+      final response = await http.get(Uri.parse('${baseUrl}test_gyo_location.php'));
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         if (data['success'] == true) _gyoZones = List<Map<String, dynamic>>.from(data['gyo']);
@@ -166,7 +170,7 @@ class _AiRoutePageState extends State<AiRoutePage> {
 
     // TODO: 로컬에서 테스트 시에는 'http://127.0.0.1:8000/api/analyze-route' 사용
     // 실제 디바이스나 클라우드 VM 배포 시 인스턴스 외부 IP로 교체하세요.
-    const String aiServerUrl = 'http://127.0.0.1:8000/api/analyze-route';
+    const String aiServerUrl = 'http://34.22.87.81:8000/api/analyze-zone';
 
     try {
       final response = await http.post(

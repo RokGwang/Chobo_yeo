@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
 import 'result_dangsinae.dart';
 import 'result_songak.dart';
 import 'result_songsan.dart';
 import 'result_sinpyeong.dart';
 import 'result_hapdeok.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DongDangjinPage extends StatefulWidget {
   const DongDangjinPage({super.key});
@@ -64,8 +64,9 @@ class _DongDangjinPageState extends State<DongDangjinPage> {
 
   // ⚙️ 백엔드 API 연동 로직 (기준점에 맞춰 점수 제거 및 기온·상태 추출 일치화)
   Future<void> fetchDongData() async {
-    final staticUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/dangjin_static_data.php');
-    final weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/dangjin_weather.php');
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
+    final staticUrl = Uri.parse('${baseUrl}dangjin_static_data.php');
+    final weatherUrl = Uri.parse('${baseUrl}dangjin_weather.php');
 
     final staticResponse = await http.get(staticUrl);
     final weatherResponse = await http.get(weatherUrl);

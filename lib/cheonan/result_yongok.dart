@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'test.dart';
 import '../fullscreen.dart';
 import '../AI/AI_test.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class ResultYongokPage extends StatefulWidget {
   final String region;
@@ -44,11 +45,12 @@ class _ResultYongokPageState extends State<ResultYongokPage> {
   }
 
   Future<void> fetchAllData() async {
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
     // 공통 score.php 호출로 변경
-    final Uri scoreUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/score.php?region=${widget.region}&php_prefix=${widget.phpPrefix}');
-    final Uri staticUrl1 = Uri.parse('http://34.22.87.81/choboyeo/PHP/gyo_data.php');
-    final Uri staticUrl2 = Uri.parse('http://34.22.87.81/choboyeo/PHP/cheonan_static_data.php');
-    final Uri weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/cheonan_weather.php');
+    final Uri scoreUrl = Uri.parse('${baseUrl}score.php?region=${widget.region}&php_prefix=${widget.phpPrefix}');
+    final Uri staticUrl1 = Uri.parse('${baseUrl}gyo_data.php');
+    final Uri staticUrl2 = Uri.parse('${baseUrl}cheonan_static_data.php');
+    final Uri weatherUrl = Uri.parse('${baseUrl}cheonan_weather.php');
 
     try {
       final results = await Future.wait([

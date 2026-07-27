@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
 import 'result_geumhak.dart';
 import 'result_okryong.dart';
 import 'result_shingwan.dart';
 import 'result_wolsong.dart';
 import 'result_woongjin.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DongGongjuPage extends StatefulWidget {
   const DongGongjuPage({super.key});
@@ -64,8 +64,9 @@ class _DongGongjuPageState extends State<DongGongjuPage> {
 
   // ⚙️ 백엔드 API 연동 로직 (점수 제거 및 날씨 상태 추출 고도화)
   Future<void> fetchDongData() async {
-    final weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/gongju_weather.php');
-    final staticUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/gongju_static_data.php');
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
+    final weatherUrl = Uri.parse('${baseUrl}gongju_weather.php');
+    final staticUrl = Uri.parse('${baseUrl}gongju_static_data.php');
 
     final weatherResponse = await http.get(weatherUrl);
     final staticResponse = await http.get(staticUrl);

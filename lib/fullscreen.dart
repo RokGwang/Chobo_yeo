@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_naver_map/flutter_naver_map.dart';
 import 'package:http/http.dart' as http;
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 
 class FullScreenMapPage extends StatefulWidget {
   final String dongName; // 호출한 페이지로부터 동네 키워드를 넘겨받음 (예: "불당동", "신방동")
@@ -30,7 +32,15 @@ class _FullScreenMapPageState extends State<FullScreenMapPage> {
 
   // PHP 및 CSV 허브에 접근하여 해당 동의 정중앙 초점 좌표 가져오기
   Future<void> _fetchCenterCoordinates() async {
-    final Uri url = Uri.parse('http://34.22.87.81/choboyeo/PHP/fullscreen.php?dong=${Uri.encodeComponent(widget.dongName)}');
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
+    if (baseUrl.isEmpty) {
+      setState(() {
+        _errorMsg = "API 주소를 불러올 수 없습니다.";
+        _isCoordinateLoading = false;
+      });
+      return;
+    }
+    final Uri url = Uri.parse('${baseUrl}fullscreen.php?dong=${Uri.encodeComponent(widget.dongName)}');
 
     try {
       final response = await http.get(url);
@@ -58,6 +68,7 @@ class _FullScreenMapPageState extends State<FullScreenMapPage> {
       });
     }
   }
+
 
   @override
   Widget build(BuildContext context) {

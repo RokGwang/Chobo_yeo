@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
-
 import 'result_buchun.dart';
 import 'result_dongmun.dart';
 import 'result_suseok.dart';
 import 'result_seoknam.dart';
 import 'result_daesan.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class DongSeosanPage extends StatefulWidget {
   const DongSeosanPage({super.key});
@@ -64,8 +64,9 @@ class _DongSeosanPageState extends State<DongSeosanPage> {
 
   // ⚙️ 백엔드 API 연동 로직 (기준점에 맞춰 점수 제거 및 기온·상태 추출 일치화)
   Future<void> fetchDongData() async {
-    final staticUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/seosan_static_data.php');
-    final weatherUrl = Uri.parse('http://34.22.87.81/choboyeo/PHP/seosan_weather.php');
+    final String baseUrl = dotenv.env['PHP_URL'] ?? '';
+    final staticUrl = Uri.parse('${baseUrl}seosan_static_data.php');
+    final weatherUrl = Uri.parse('${baseUrl}seosan_weather.php');
 
     final staticResponse = await http.get(staticUrl);
     final weatherResponse = await http.get(weatherUrl);

@@ -57,7 +57,7 @@ class _Test4PageState extends State<Test4Page> {
   final Map<String, List<NLatLng>> _routeCoords = {};
 
   final String clientId = 'a5ipux8gmz';
-  final String clientSecret = 'j7qihvs7WdUO2S1RDKBr8HZVPBS5vlDBjlRJ8hRM';
+  final String clientSecret = "${dotenv.env['SECRET']}";
 
   // ── 당진시 경계 박스 ──
   static const double _minLat = 36.82;

@@ -7,9 +7,9 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FlutterNaverMap().init(
+  /*await FlutterNaverMap().init(
     clientId: 'a5ipux8gmz',
-  );
+  );*/
 
   await dotenv.load(fileName: ".env");
 

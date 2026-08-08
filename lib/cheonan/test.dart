@@ -58,7 +58,7 @@ class _TestPageState extends State<TestPage> {
   final Map<String, List<NLatLng>> _routeCoords = {};
 
   final String clientId = 'a5ipux8gmz';
-  final String clientSecret = 'j7qihvs7WdUO2S1RDKBr8HZVPBS5vlDBjlRJ8hRM';
+  final String clientSecret = "${dotenv.env['SECRET']}";
 
   static const double _minLat = 36.65;
   static const double _maxLat = 36.95;
